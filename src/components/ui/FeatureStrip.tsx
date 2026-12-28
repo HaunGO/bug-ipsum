@@ -1,58 +1,42 @@
-import { filenameToLabel } from '@/lib/specimen-labels'
-import { getImageByIndex } from '@/lib/bug-images'
-import { HOMEPAGE_FEATURE_SPECIMENS, specimenPhotoPath } from '@/lib/homepage-specimens'
-
-function FeatureSpecimen({ index }: { index: number }) {
-  const file = getImageByIndex(index)
-  const label = filenameToLabel(file)
-  return (
-    <div className="ha-feature-specimen">
-      <img
-        src={specimenPhotoPath(index)}
-        alt=""
-        width={88}
-        height={88}
-        className="ha-feature-specimen__img"
-        loading="lazy"
-        decoding="async"
-      />
-      <span className="sr-only">Specimen: {label}</span>
-    </div>
-  )
-}
+import { Camera, Layers, SlidersHorizontal, Zap } from 'lucide-react'
 
 const features = [
   {
+    icon: Camera,
     title: 'Real Photography',
-    description: 'Every image is an original macro photograph from the BugIpsum insect catalog.',
-    specimenIndex: HOMEPAGE_FEATURE_SPECIMENS[0],
+    description: 'Original insect photos, not generated images.',
   },
   {
+    icon: SlidersHorizontal,
     title: 'Full Control',
-    description: 'Customize size, specimen, saturation, contrast, blur and tint on real bug photos.',
-    specimenIndex: HOMEPAGE_FEATURE_SPECIMENS[1],
+    description: 'Customize size, specimen, saturation, contrast, blur and tint.',
   },
   {
+    icon: Layers,
     title: 'Easy to Integrate',
-    description: 'A simple, consistent API — same catalog photos at any width or height.',
-    specimenIndex: HOMEPAGE_FEATURE_SPECIMENS[2],
+    description: 'A simple, consistent API designed for developers and designers.',
   },
   {
+    icon: Zap,
     title: 'Fast & Reliable',
-    description: 'Lightweight, cache-friendly delivery of natural specimen photography.',
-    specimenIndex: HOMEPAGE_FEATURE_SPECIMENS[3],
+    description: 'Lightweight, cache-friendly and ready for any project.',
   },
 ] as const
 
 export function FeatureStrip() {
   return (
-    <section id="features" className="scroll-mt-8 border-y border-border">
-      <ul className="mx-auto grid max-w-[1360px] sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-border">
-        {features.map((feature) => (
-          <li key={feature.title} className="flex flex-col items-start px-6 py-8 text-left lg:px-8 lg:py-10">
-            <FeatureSpecimen index={feature.specimenIndex} />
-            <h3 className="mt-3 font-editorial text-[2rem] leading-[1.15]">{feature.title}</h3>
-            <p className="mt-2 font-text text-[1.15rem] leading-[1.15]">{feature.description}</p>
+    <section id="features" aria-label="Why Bug Ipsum" className="fg-shell relative z-10">
+      <ul className="fg-rule grid border-y py-4 sm:grid-cols-2 lg:grid-cols-4 lg:py-6">
+        {features.map(({ icon: Icon, title, description }) => (
+          <li
+            key={title}
+            className="fg-rule flex flex-col items-center px-6 py-6 text-center lg:border-l lg:py-2 lg:first:border-l-0"
+          >
+            <Icon aria-hidden strokeWidth={1.4} className="size-9" />
+            <h2 className="mt-3 font-display text-[1.5rem] font-black leading-tight tracking-[-0.025em]">
+              {title}
+            </h2>
+            <p className="mt-2 max-w-[17rem] text-base leading-snug">{description}</p>
           </li>
         ))}
       </ul>

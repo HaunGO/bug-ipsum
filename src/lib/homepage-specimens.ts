@@ -1,32 +1,54 @@
 import { getImageByIndex, SPECIMEN_COUNT, bugImages } from '@/lib/bug-images'
 
-/** Figma hero default — beetle on a leaf (`bugImages[10]`). */
+/** Default specimen for the URL builder — beetle on a leaf (`bugImages[10]`). */
 export const HERO_DEFAULT_SPECIMEN_INDEX = 10
 
-/** Collection band tiles on the homepage (all catalog photographs). */
-export const HOMEPAGE_COLLECTION_TILES = [10, 25, 6, 14] as const
-
-/** One real specimen per feature card (indices into `bugImages`). */
-export const HOMEPAGE_FEATURE_SPECIMENS = [
-  10, // Real Photography — beetle on a leaf
-  15, // Full Control — jumping spider
-  26, // Easy to Integrate — bumble bee
-  7, // Fast & Reliable — easter-bugs-1 (catalog macro)
+/** Photos approved to open the homepage hero; one is picked at random per load. */
+export const APPROVED_HERO_SPECIMENS = [
+  10, // Beetle on a leaf
+  6, // Ladybug softy
+  14, // Jumping spider
+  0, // Leaf footed bug on a window 2
+  1, // Black widow underbelly
+  2, // Leaf footed bug on a window 1
+  12, // Little green leaf bug
 ] as const
+
+/** Fig. callout, as [x, y] percentages of the uncropped hero plate. */
+export type HeroCallout = { label: [number, number]; anchor: [number, number]; from?: [number, number] }
+
+export const HERO_CALLOUT: Partial<Record<number, HeroCallout>> = {
+  10: { label: [15, 5], anchor: [32, 27] },
+  6: { label: [13, 5], anchor: [29.5, 37] },
+  14: { label: [14, 7], anchor: [28, 25] },
+  0: { label: [9, 12], anchor: [33, 50] },
+  1: { label: [12, 7], from: [27, 14], anchor: [31.5, 56] },
+  2: { label: [8, 6], from: [29, 13], anchor: [32, 47] },
+  12: { label: [10, 7], anchor: [32, 42] },
+}
+
+export function randomHeroSpecimen(): number {
+  return APPROVED_HERO_SPECIMENS[Math.floor(Math.random() * APPROVED_HERO_SPECIMENS.length)]
+}
+
+export function heroCalloutFor(index: number): HeroCallout | null {
+  return HERO_CALLOUT[index] ?? null
+}
+
+/** Collection band tiles on the homepage (indices into `bugImages`). */
+export const HOMEPAGE_COLLECTION_TILES = [10, 4, 6, 20] as const
 
 export function specimenPhotoPath(index: number): string {
   return `/images/bugs/only/${getImageByIndex(index)}`
 }
 
-export function randomSpecimenIndex(): number {
-  const limit = Math.floor(0x100000000 / SPECIMEN_COUNT) * SPECIMEN_COUNT
-  const buf = new Uint32Array(1)
-  let value = 0
-  do {
-    crypto.getRandomValues(buf)
-    value = buf[0]
-  } while (value >= limit)
-  return value % SPECIMEN_COUNT
+/** Homepage hero plate — insect cut out with paper dissolve (`scripts/hero-plates/build.mjs`). */
+export function heroPlatePath(index: number): string {
+  return `/images/hero/${specimenNumber(index)}.webp`
+}
+
+export function specimenNumber(index: number): string {
+  return String(index).padStart(3, '0')
 }
 
 export { bugImages, SPECIMEN_COUNT }

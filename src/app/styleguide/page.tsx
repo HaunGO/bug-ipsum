@@ -17,7 +17,7 @@ import { AuditSection } from '@/components/styleguide/sections/AuditSection'
 export const metadata: Metadata = {
   title: 'Style guide — Bug Ipsum',
   description:
-    'Foundational design system: plate and cabinet tokens, ha-* layout, chrome controls, bug photography rules, and component patterns.',
+    'Foundational design system: plate and cabinet tokens, field-guide layout, chrome controls, bug photography rules, and component patterns.',
 }
 
 export default function StyleGuidePage() {

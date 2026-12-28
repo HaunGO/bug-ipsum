@@ -7,21 +7,21 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const buttonVariants = cva(
-  'inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-plate font-mono text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-plate font-text text-base transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        default: 'bg-primary font-medium text-primary-foreground hover:opacity-90',
+        default: 'border border-foreground bg-foreground text-background hover:opacity-85',
         quiet:
           'border border-border bg-transparent text-foreground hover:border-foreground',
         outline:
-          'border border-border bg-background hover:bg-muted hover:text-foreground',
+          'border border-foreground bg-transparent text-foreground hover:bg-card',
         ghost: 'hover:bg-muted hover:text-foreground',
         link: 'text-primary underline-offset-4 hover:underline',
       },
       size: {
         default: 'px-5',
-        sm: 'min-h-9 px-3 text-xs',
+        sm: 'min-h-9 px-3.5 text-sm',
         icon: 'size-11 p-0',
       },
     },

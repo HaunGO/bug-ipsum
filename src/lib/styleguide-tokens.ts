@@ -72,11 +72,11 @@ export const TAILWIND_SPACING_STEPS = [
 ] as const
 
 export const TYPE_UTILITY_CLASSES = [
-  { className: 'type-section', sample: 'Section headline', caption: 'font-display · 5xl–6xl' },
+  { className: 'type-section', sample: 'Section headline', caption: 'Playfair · extrabold · 5xl–6xl' },
   { className: 'type-subsection', sample: 'Subsection', caption: 'font-display · 3xl–4xl' },
   { className: 'type-lede', sample: 'Supporting lede copy for a section.', caption: 'text-lg · muted' },
   { className: 'type-display-italic', sample: 'Display italic', caption: 'font-display italic · 4xl–5xl' },
-  { className: 'specimen-label', sample: 'Catalog label', caption: 'mono · uppercase · tracking' },
+  { className: 'specimen-label', sample: 'Catalog label', caption: 'serif · uppercase · tracking' },
 ] as const
 
 export function typographyTokenEntries(): [string, TokenNode][] {
@@ -84,7 +84,7 @@ export function typographyTokenEntries(): [string, TokenNode][] {
 }
 
 export const FONT_ROLES = [
-  { role: 'Display', cssVar: '--font-display', tailwind: 'font-display', family: 'Fraunces' },
+  { role: 'Display', cssVar: '--font-display', tailwind: 'font-display', family: 'Playfair Display' },
   { role: 'Text', cssVar: '--font-text', tailwind: 'font-text', family: 'Source Serif 4' },
   { role: 'Mono', cssVar: '--font-mono', tailwind: 'font-mono', family: 'Geist Mono' },
 ] as const

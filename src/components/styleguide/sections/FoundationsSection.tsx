@@ -13,12 +13,12 @@ const PILLARS = [
     body: 'Semantic CSS variables on :root and html.dark. Components never hard-code paper or pin hex values.',
   },
   {
-    title: 'Viewport-first hero',
-    body: 'The ha-* system pins the specimen panel top-right inside 100dvw × 100dvh. Copy yields before the anchor is clipped.',
+    title: 'Field-guide paper',
+    body: 'Warm paper, ink type and fine rules frame the photographs, with botanical engravings as quiet decoration.',
   },
   {
     title: 'Real controls',
-    body: 'Theme switch and homepage view navigator expose correct ARIA and drive document state—not decorative chrome.',
+    body: 'The theme switch and specimen controls expose correct ARIA and drive real state.',
   },
 ] as const
 

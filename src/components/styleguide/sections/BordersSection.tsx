@@ -2,10 +2,9 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { dimensionPx } from '@/lib/styleguide-tokens'
 import { Section } from '../Section'
-import { AuditNote } from '../AuditNote'
 
 export function BordersSection() {
-  const radius = dimensionPx('radius-plate')
+  const radius = 8
   const borderW = dimensionPx('button-border')
 
   return (
@@ -13,7 +12,7 @@ export function BordersSection() {
       id="borders"
       kicker="04 — Shape"
       title="Borders, radii, and shadows"
-      lede="Specimen plates use 2px radius and 1px rules. No elevation shadow scale — focus uses rings and a bespoke range-thumb halo."
+      lede="Controls use an 8px radius and 1px rules. Photographs and the specimen card use a softer 14–16px radius."
     >
       <div className="space-y-10">
         <div className="grid gap-4 sm:grid-cols-2">
@@ -24,7 +23,7 @@ export function BordersSection() {
                 --radius-plate · {radius}px · rounded-plate
               </p>
               <p className="mt-2 text-muted-foreground">
-                shadcn rounded-lg/md/sm all resolve to the same 2px via --radius.
+                shadcn rounded-lg/md/sm follow --radius.
               </p>
               <div
                 className="mt-4 h-16 w-full border border-border bg-card"
@@ -49,7 +48,7 @@ export function BordersSection() {
         <div>
           <h3 className="font-mono text-sm text-foreground">Shadows</h3>
           <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-            No box-shadow elevation tokens (per refresh brief). Focus affordances only:
+            Only the hero specimen card casts a soft shadow. Focus affordances:
           </p>
           <ul className="mt-4 list-inside list-disc space-y-2 text-sm text-muted-foreground">
             <li>
@@ -66,9 +65,6 @@ export function BordersSection() {
           </div>
         </div>
 
-        <AuditNote title="No shadow scale">
-          Intentional omission. Do not add drop-shadow utilities without a token decision.
-        </AuditNote>
       </div>
     </Section>
   )

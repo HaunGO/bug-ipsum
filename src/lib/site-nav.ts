@@ -1,13 +1,14 @@
-/** Primary header links — Style Guide is footer-only. */
-export const mainSiteNav = [
-  { href: '/contact-sheet', label: 'Examples' },
-  { href: '/contact-sheet', label: 'Gallery' },
+/** Primary header and footer links. `/api` itself serves images, so the API reference lives at `/reference`. */
+export const siteNav = [
+  { href: '/reference', label: 'API' },
+  { href: '/docs', label: 'Docs' },
+  { href: '/examples', label: 'Examples' },
+  { href: '/gallery', label: 'Gallery' },
+  { href: '/styleguide', label: 'Style Guide' },
 ] as const
 
-export const styleGuideNavItem = {
-  href: '/styleguide',
-  label: 'Style Guide',
-} as const
+export const BUILDER_HREF = '/builder'
 
-/** @deprecated Use mainSiteNav in headers; style guide only in the footer. */
-export const siteNav = [...mainSiteNav, styleGuideNavItem] as const
+export function builderHref(index: number): string {
+  return `${BUILDER_HREF}?image=${index}`
+}

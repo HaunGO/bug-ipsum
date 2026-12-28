@@ -1,41 +1,13 @@
 import { Section } from '../Section'
 
 const PATTERNS = [
-  {
-    name: 'Navigation',
-    source: 'Navigation.tsx, site-nav.ts',
-    rule: 'Header: Examples + Gallery only. Style Guide is footer-only.',
-  },
-  {
-    name: 'Wordmark',
-    source: 'Wordmark.tsx',
-    rule: 'Presets nav | footer | plate — Fraunces Bug + italic Ipsum.',
-  },
-  {
-    name: 'Hero',
-    source: 'EditorialHero.tsx + ha-*',
-    rule: 'Specimen anchor + copy; frozen headline scale unless product asks.',
-  },
-  {
-    name: 'Typographic feature',
-    source: 'EditorialTypeFeature.tsx + .ha-type-feature',
-    rule: 'Oversized catalog count + editorial statement between hero and collection.',
-  },
-  {
-    name: 'Collection band',
-    source: 'CollectionBand.tsx',
-    rule: 'Catalog tiles from HOMEPAGE_COLLECTION_TILES only.',
-  },
-  {
-    name: 'Feature strip',
-    source: 'FeatureStrip.tsx',
-    rule: 'One catalog photograph per feature via ha-feature-specimen.',
-  },
-  {
-    name: 'Buttons',
-    source: 'button.tsx',
-    rule: 'Default = ink fill on plate; outline for secondary.',
-  },
+  { name: 'Navigation', source: 'Navigation.tsx, site-nav.ts', rule: 'API, Docs, Examples, Gallery and Style Guide in both header and footer.' },
+  { name: 'Wordmark', source: 'Wordmark.tsx', rule: 'Traced mark.svg, vertical rule, stacked Bug / italic Ipsum.' },
+  { name: 'Hero', source: 'EditorialHero.tsx', rule: 'Headline on paper, hero plate WebP, specimen card cycles the catalog.' },
+  { name: 'Feature strip', source: 'FeatureStrip.tsx', rule: 'Four centred features, each with a line icon.' },
+  { name: 'Collection band', source: 'CollectionBand.tsx', rule: 'Catalog tiles from HOMEPAGE_COLLECTION_TILES, each opening the builder.' },
+  { name: 'Page header', source: 'PageHeader.tsx', rule: 'Kicker, headline with an italic emphasis, and a short lede.' },
+  { name: 'Buttons', source: 'button.tsx', rule: 'Default = ink fill on paper; outline for secondary.' },
 ] as const
 
 export function PatternsSection() {

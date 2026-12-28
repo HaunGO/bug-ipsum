@@ -1,75 +1,74 @@
+import Image from 'next/image'
 import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 
-import { SPECIMEN_COUNT } from '@/lib/bug-images'
-import { HOMEPAGE_COLLECTION_TILES, specimenPhotoPath } from '@/lib/homepage-specimens'
-import { filenameToLabel } from '@/lib/specimen-labels'
-import { getImageByIndex } from '@/lib/bug-images'
+import { BotanicalEngraving } from '@/components/ui/BotanicalEngraving'
+import { HOMEPAGE_COLLECTION_TILES, specimenNumber, specimenPhotoPath } from '@/lib/homepage-specimens'
+import { getSpecimenLabel } from '@/lib/specimen-labels'
+import { builderHref } from '@/lib/site-nav'
 import { Button } from '@/components/ui/button'
 
-function plate(index: number) {
-  return String(index).padStart(3, '0')
-}
-
 export function CollectionBand() {
-  const last = SPECIMEN_COUNT - 1
-
   return (
-    <section id="collection" className="mx-auto grid max-w-[1440px] gap-12 px-6 py-16 lg:grid-cols-[9rem_20rem_minmax(0,1fr)] lg:items-start lg:gap-8 lg:px-14 lg:py-20">
-      <div>
-        <p className="font-mono text-[11px] uppercase leading-[18px] tracking-[0.14em]">
-          The
-          <br />
-          archive
-        </p>
-        <p className="mt-4 font-editorial text-[6.25rem] italic leading-none tracking-[-0.025em]">{SPECIMEN_COUNT}</p>
-        <span aria-hidden className="mt-4 block h-px w-24 bg-border" />
-        <p className="mt-4 font-mono text-[10px] uppercase leading-5 tracking-[0.14em]">
-          Real photos
-          <br />
-          Index 0—{last}
-          <br />
-          BugIpsum API
-        </p>
-      </div>
-
-      <div className="max-w-sm">
-        <div className="flex items-center gap-4">
-          <p className="font-mono text-[13px] uppercase tracking-[0.14em]">The collection</p>
-          <span aria-hidden className="h-px w-24 bg-border" />
+    <section id="collection" aria-labelledby="collection-title" className="relative isolate overflow-hidden">
+      <BotanicalEngraving
+        name="side"
+        className="absolute -left-[min(10vw,72px)] top-0 z-0 hidden w-[min(200px,22vw)] xl:block min-[1500px]:left-[calc((100vw-1440px)/2-48px)]"
+      />
+      <div className="fg-shell relative z-10 grid gap-10 py-12 lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-center lg:gap-10 lg:py-14 xl:pl-[11rem]">
+        <div>
+          <div className="flex items-center gap-4">
+            <p className="fg-kicker">The collection</p>
+            <span aria-hidden className="h-px w-20 bg-foreground opacity-60" />
+          </div>
+          <h2
+            id="collection-title"
+            className="mt-4 font-display text-[clamp(2.75rem,4vw,3.6rem)] font-black leading-[0.9] tracking-[-0.03em]"
+          >
+            A diverse
+            <br />
+            collection
+            <br />
+            of <span className="italic">bugs.</span>
+          </h2>
+          <p className="mt-5 max-w-sm text-base leading-snug">
+            Beetles, bees, wasps, flies and more. Real specimens, real photography, endlessly useful.
+          </p>
+          <Button asChild variant="outline" className="mt-6">
+            <Link href="/gallery">
+              Browse the Gallery <ArrowUpRight aria-hidden className="size-4" />
+            </Link>
+          </Button>
         </div>
-        <h2 className="mt-4 font-editorial text-[clamp(2.6rem,5vw,4.125rem)] leading-[0.85] tracking-[-0.025em]">
-          A diverse
-          <br />
-          collection
-          <br />
-          <span className="italic">of bugs.</span>
-        </h2>
-        <p className="mt-5 font-text text-[1.3rem] leading-6">
-          Beetles, bees, wasps, flies and more. Real specimens, real photography, endlessly useful.
-        </p>
-        <Button asChild variant="outline" className="mt-6">
-          <Link href="/contact-sheet">Browse the Gallery ↗</Link>
-        </Button>
-      </div>
 
-      <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        {HOMEPAGE_COLLECTION_TILES.map((index) => {
-          const file = getImageByIndex(index)
-          const label = filenameToLabel(file)
-          return (
-            <li key={file}>
-              <img
-                src={specimenPhotoPath(index)}
-                alt={`${label} — specimen ${index} in the BugIpsum catalog`}
-                className="aspect-[204/314] w-full rounded-[16px] object-cover"
-              />
-              <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.06em]">
-                {plate(index)}&nbsp;&nbsp;/&nbsp;&nbsp;{label}
-              </p>
-            </li>
-          )
-        })}
-      </ul>
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+          {HOMEPAGE_COLLECTION_TILES.map((index) => {
+            const label = getSpecimenLabel(index)
+            return (
+              <li key={index}>
+                <Link
+                  href={builderHref(index)}
+                  className="motion-lift group relative block aspect-[2/3] overflow-hidden rounded-[14px] bg-card"
+                >
+                  <Image
+                    src={specimenPhotoPath(index)}
+                    alt={`${label} — specimen ${index} in the Bug Ipsum catalog`}
+                    fill
+                    sizes="(min-width: 1024px) 18vw, (min-width: 640px) 25vw, 50vw"
+                    className="object-cover"
+                  />
+                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-3 pb-3 pt-10 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <span className="block text-[11px] font-semibold uppercase tracking-[0.18em]">
+                      No. {specimenNumber(index)}
+                    </span>
+                    <span className="mt-1 block text-sm italic leading-tight">{label}</span>
+                  </span>
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
     </section>
   )
 }

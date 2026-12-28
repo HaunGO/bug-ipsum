@@ -1,8 +1,8 @@
 import { Section } from '../Section'
 import {
+  APPROVED_HERO_SPECIMENS,
   HERO_DEFAULT_SPECIMEN_INDEX,
   HOMEPAGE_COLLECTION_TILES,
-  HOMEPAGE_FEATURE_SPECIMENS,
   SPECIMEN_COUNT,
 } from '@/lib/homepage-specimens'
 import { filenameToLabel, formatPlateNumber } from '@/lib/specimen-labels'
@@ -46,27 +46,27 @@ export function ImagerySection() {
 
         <div className="grid gap-6 lg:grid-cols-2">
           <figure className="rounded-plate border border-border bg-muted/20 p-5">
-            <figcaption className="specimen-label">Hero default</figcaption>
-            <p className="mt-2 font-editorial text-xl italic">{heroLabel}</p>
+            <figcaption className="specimen-label">Default specimen</figcaption>
+            <p className="mt-2 font-display text-xl italic">{heroLabel}</p>
             <p className="mt-1 font-mono text-xs text-muted-foreground">
               {formatPlateNumber(HERO_DEFAULT_SPECIMEN_INDEX)} · {heroFile}
             </p>
             <img
-              src={`/images/bugs/only/${heroFile}`}
+              src={`/images/hero/${String(HERO_DEFAULT_SPECIMEN_INDEX).padStart(3, '0')}.webp`}
               alt=""
-              className="mt-4 aspect-[4/5] w-full max-w-[12rem] rounded-plate border border-border object-cover"
+              className="mt-4 aspect-[1800/1216] w-full max-w-[14rem] rounded-plate border border-border object-cover"
             />
           </figure>
           <div className="rounded-plate border border-border bg-background p-5 font-mono text-xs">
             <p className="specimen-label">Homepage indices</p>
             <dl className="mt-3 space-y-2 text-muted-foreground">
               <div>
-                <dt className="text-foreground">Collection tiles</dt>
-                <dd>{HOMEPAGE_COLLECTION_TILES.join(', ')}</dd>
+                <dt className="text-foreground">Hero, random per load</dt>
+                <dd>{APPROVED_HERO_SPECIMENS.join(', ')}</dd>
               </div>
               <div>
-                <dt className="text-foreground">Feature strip</dt>
-                <dd>{HOMEPAGE_FEATURE_SPECIMENS.join(', ')}</dd>
+                <dt className="text-foreground">Collection tiles</dt>
+                <dd>{HOMEPAGE_COLLECTION_TILES.join(', ')}</dd>
               </div>
             </dl>
           </div>

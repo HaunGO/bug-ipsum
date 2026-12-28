@@ -28,8 +28,8 @@ export function StyleGuideHero() {
               </span>
             </h1>
             <p className="type-lede-hero mt-8 max-w-2xl">
-              The right and proper reference for Bug Ipsum: typography, color, spacing, the homepage anchor system,
-              theme and view controls, natural bug photography, and component patterns—grounded in{' '}
+              The right and proper reference for Bug Ipsum: typography, color, spacing, the field-guide layout,
+              the theme control, natural bug photography, and component patterns—grounded in{' '}
               <code className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-sm text-foreground">globals.css</code> and{' '}
               <code className="font-mono text-sm text-foreground">docs/STYLE_GUIDE.md</code>
               .
@@ -41,7 +41,7 @@ export function StyleGuideHero() {
             <ol className="list-decimal space-y-2 pl-4 font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground marker:text-accent">
               <li>Foundations & tokens</li>
               <li>Type, color, space</li>
-              <li>ha-* anchor layout</li>
+              <li>fg-* field-guide layout</li>
               <li>Chrome & photography</li>
               <li>Patterns & audit</li>
             </ol>

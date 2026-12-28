@@ -25,7 +25,9 @@ export function TypographySection() {
         <p className="type-display-italic text-foreground">Bugs on demand.</p>
         <p className="font-display text-3xl tracking-[-0.03em] text-foreground sm:text-4xl">Editorial specimen plate</p>
         <p className="mt-4 max-w-xl font-text text-lg leading-relaxed text-muted-foreground">
-          Source Serif 4 carries long-form reading; Fraunces owns display lockups; Geist Mono labels specimens.
+          Playfair Display carries display headlines and the wordmark; Source Serif 4 carries body copy and specimen
+          labels; Geist Mono is reserved for code and URLs. Catalog numbers use lining figures via{' '}
+          <code className="font-mono text-xs">.fg-num</code>.
         </p>
         <p className="specimen-label mt-6">No. 010 · HELICONIUS · PLATE MOUNT</p>
       </div>
@@ -81,7 +83,7 @@ export function TypographySection() {
                           {weight ? ` · ${weight}` : ''}
                         </p>
                       </div>
-                      <p className="min-w-0 text-foreground lg:col-span-9" style={specimenStyle(value)}>
+                      <p className="min-w-0 overflow-hidden text-foreground lg:col-span-9" style={specimenStyle(value)}>
                         {name === 'mono-label' ? 'Specimen No. 001' : 'Bug Ipsum'}
                       </p>
                     </li>

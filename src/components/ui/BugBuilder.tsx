@@ -120,27 +120,15 @@ export function BugBuilder() {
   const tintInvalid = tintDraft.trim() !== '' && !HEX_PATTERN.test(tintDraft.trim());
 
   return (
-    <section id="builder" aria-labelledby="builder-title" className="scroll-mt-16 bg-card">
-      <div className="section-shell section-block">
-        <header className="mb-8 flex flex-col gap-4 lg:mb-10 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="specimen-label">01 — The bench</p>
-            <h2 id="builder-title" className="type-section mt-2 lg:text-7xl">
-              Bug Builder
-            </h2>
-          </div>
-          <p className="type-lede max-w-md">
-            Pick a specimen, set the size and effects, copy the URL. The preview is the real image your URL returns.
-          </p>
-        </header>
-
+    <section id="builder" aria-label="Build a Bug">
+      <div className="fg-shell pb-16 lg:pb-24">
         <CopyUrlField origin={origin} path={path} />
 
         <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Preview */}
           <div className="lg:order-2 lg:col-span-7">
             <div className="lg:sticky lg:top-24">
-              <div className="relative flex h-[min(52svh,420px)] items-center justify-center overflow-hidden rounded-plate bg-muted p-4 sm:p-6 lg:h-[min(70svh,600px)]">
+              <div className="relative flex h-[min(52svh,420px)] items-center justify-center overflow-hidden rounded-[16px] border border-border bg-card p-4 sm:p-6 lg:h-[min(70svh,600px)]">
                 {failedSrc === previewSrc ? (
                   <p className="max-w-xs text-center text-muted-foreground">
                     That one didn&apos;t develop. Check the size and tint, then try again.

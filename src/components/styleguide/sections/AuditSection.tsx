@@ -13,24 +13,8 @@ const FINDINGS = [
       'Still references removed .surface-*, .btn-*, .field-input classes. Living source is this page plus globals.css.',
   },
   {
-    title: 'Button variant surface area',
-    detail: 'outline, ghost, link installed but unused in product. quiet + default are canonical.',
-  },
-  {
-    title: 'No elevation shadows',
-    detail: 'Intentional per refresh brief. Only focus rings and lab-range thumb halo.',
-  },
-  {
-    title: 'lucide-react',
-    detail: 'Listed in package.json for shadcn; no icons in ui components yet.',
-  },
-  {
-    title: 'Geist sans on html',
-    detail: 'layout.tsx sets --font-sans (Geist) while body uses font-text (Source Serif). Secondary stack.',
-  },
-  {
-    title: 'Radius aliases',
-    detail: 'tailwind rounded-lg/md/sm collapse to 2px plate radius — shadcn defaults add little differentiation.',
+    title: 'Figma token drift',
+    detail: 'The field-guide palette and radius live in globals.css. The Figma token export still describes the earlier refresh.',
   },
 ] as const
 
@@ -38,7 +22,7 @@ export function AuditSection() {
   return (
     <Section
       id="audit"
-      kicker="08 — Audit"
+      kicker="12 — Audit"
       title="System notes"
       lede="Candidates for simplification — not blockers. Use this page to track token and API redundancy."
     >

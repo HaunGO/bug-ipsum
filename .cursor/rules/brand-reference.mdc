@@ -1,0 +1,32 @@
+---
+description: Brand and logo reference folder to consult for any visual, logo, layout or marketing copy work
+alwaysApply: true
+---
+
+# Brand reference: `docs/logo and branding/`
+
+This folder is the visual reference for Bug Ipsum. Before any design, logo, layout or marketing copy work, open the relevant images. List the folder first, since files may have been added. Quote the path in shell commands because it contains spaces.
+
+## Current direction
+
+- `Bug Ipsum_ Beetles on Demand.png`: the approved homepage concept, built on the `field-guide` branch.
+- `Bug Ipsum Refined Brand Identity Sheet.png`: the logo system. The selected direction is the solid beetle, a vertical rule, stacked "Bug" over italic "Ipsum", and the tagline "A buggy little API." It also shows horizontal lockups, favicon and avatar versions, and ink `#1B1C17`.
+
+## Ideas to draw from
+
+- `Bug Ipsum_ A Naturalist’s Specimen Guide.png`: brass-eyelet specimen tag, "IMG + Bug Ipsum + DATA", "What's in a name?" etymology, dark closing band ("Temporary content. Real character.").
+- `Bug Ipsum_ Beetle Field Guide.png`: a taller variant of the Specimen Guide with the navigation below the hero.
+- `Bug Ipsum_ Beetle Photo API.png`: framed hero photo, copyable URL field, engraved beetle with a millimetre scale.
+- `Bug Ipsum_ Vintage Beetle API Landing Page-1.png`: "Get a bug image in seconds", code sample panel, "More than a placeholder" with a stag beetle engraving.
+- `BugIpsum_ Vintage Beetle API Homepage-2.png`: parameter chips, cURL/JavaScript/Fetch tabs, labelled beetle anatomy, documentation footer.
+
+## History only
+
+- `Bugipsum Beetle Logo Collection.png`: early logo explorations, not the selected direction.
+- `Screenshot 2026-11-27 *.png` and `localhost_3001_*.png`: the Figma frame and earlier versions of the site.
+
+## Using the references
+
+- Take layout, type, tone and ornament from them, not the insect photos. Those are mockup art; the site uses only real photos from `public/images/bugs/only/`.
+- Check API details against the code. Some mockups show parameters that do not exist, such as `?s=beetle` and `&sat=1.2`.
+- Do not edit, rename, delete or commit files in this folder unless asked. It is about 60 MB.

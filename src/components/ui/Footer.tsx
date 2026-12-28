@@ -1,27 +1,35 @@
 import Link from 'next/link'
 
-import { mainSiteNav, styleGuideNavItem } from '@/lib/site-nav'
-import { Wordmark } from '@/components/ui/Wordmark'
+import { siteNav } from '@/lib/site-nav'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
+import { BrandLockup } from '@/components/ui/Wordmark'
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-background">
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-6 py-6 sm:flex-row sm:items-center sm:justify-between lg:h-24 lg:px-14 lg:py-0">
-        <div className="flex items-center gap-7">
-          <Wordmark size="footer" />
-          <span aria-hidden className="hidden h-8 w-px bg-border sm:block" />
-          <p className="hidden font-mono text-xs uppercase tracking-[0.14em] sm:block">A buggy little API.</p>
-        </div>
-        <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          {mainSiteNav.map((item) => (
-            <Link key={item.label} href={item.href} className="font-text text-base hover:opacity-70">
+    <footer className="fg-shell">
+      <div className="fg-rule flex flex-col gap-5 border-t py-6 lg:h-20 lg:flex-row lg:items-center lg:justify-between lg:py-0">
+        <BrandLockup size="footer" />
+        <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-7 gap-y-2">
+          {siteNav.map((item) => (
+            <Link key={item.href} href={item.href} className="fg-nav-link">
               {item.label}
             </Link>
           ))}
-          <Link href={styleGuideNavItem.href} className="font-text text-base hover:opacity-70">
-            {styleGuideNavItem.label}
-          </Link>
         </nav>
+        <div className="-ml-2 flex items-center gap-2 lg:ml-0 lg:-mr-2">
+          <a
+            href="https://github.com/HaunGO/bug-ipsum"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Bug Ipsum on GitHub"
+            className="inline-flex size-10 items-center justify-center rounded-plate text-foreground transition-opacity hover:opacity-65"
+          >
+            <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="currentColor">
+              <path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" />
+            </svg>
+          </a>
+          <ThemeToggle />
+        </div>
       </div>
     </footer>
   )

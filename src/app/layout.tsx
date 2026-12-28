@@ -1,18 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist_Mono, Instrument_Serif, Source_Serif_4, Geist } from "next/font/google";
+import { Geist_Mono, Instrument_Serif, Playfair_Display, Source_Serif_4 } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "../lib/theme";
 import { SiteFrame } from "../components/ui/SiteFrame";
 import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
-
-const display = Fraunces({
+const display = Playfair_Display({
   variable: "--font-display",
   subsets: ["latin"],
-  axes: ["opsz", "SOFT", "WONK"],
   style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   display: "swap",
 });
 
@@ -20,6 +18,7 @@ const text = Source_Serif_4({
   variable: "--font-text",
   subsets: ["latin"],
   axes: ["opsz"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -50,7 +49,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#eeeeea",
+  themeColor: "#f8f0e2",
 };
 
 // HTML boots light for first paint; ThemeProvider restores saved plate/cabinet choice after mount.
@@ -65,7 +64,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn(display.variable, text.variable, mono.variable, editorial.variable, "font-sans", geist.variable)}
+      className={cn(display.variable, text.variable, mono.variable, editorial.variable)}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
@@ -86,10 +85,10 @@ export default function RootLayout({
       <body>
         <ThemeProvider>
           <a
-            href="#collection"
+            href="#main"
             className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-foreground focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:text-background"
           >
-            Skip to the collection
+            Skip to content
           </a>
           <SiteFrame>{children}</SiteFrame>
         </ThemeProvider>

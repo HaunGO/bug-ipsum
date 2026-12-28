@@ -31,7 +31,7 @@ export function HeroPlate({ imageIndex }: HeroPlateProps) {
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
           <Button asChild>
             <a href="#builder">
-              Build a URL with this bug <span aria-hidden="true">↓</span>
+              Build a Bug <span aria-hidden="true">↓</span>
             </a>
           </Button>
           <a

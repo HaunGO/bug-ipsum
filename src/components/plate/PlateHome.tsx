@@ -79,7 +79,7 @@ function Hero() {
             href={`/api/640/480?image=${SPECIMEN}`}
             className="inline-flex min-h-11 items-center rounded-plate bg-[#1c1915] px-5 font-text text-[15px] text-[#f3efe6] hover:bg-[#1c1915]/90"
           >
-            Build a URL →
+            Build a Bug →
           </Link>
           <Link
             href="/contact-sheet"
@@ -172,7 +172,7 @@ function PlateNav() {
             href={`/api/640/480?image=${SPECIMEN}`}
             className="inline-flex min-h-9 items-center rounded-plate bg-[#1c1915] px-3.5 font-text text-sm text-[#f3efe6] hover:bg-[#1c1915]/90"
           >
-            Build a URL →
+            Build a Bug →
           </Link>
         </nav>
       </div>

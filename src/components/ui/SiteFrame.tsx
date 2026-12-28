@@ -7,17 +7,18 @@ import { Navigation } from '@/components/ui/Navigation'
 
 export function SiteFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
-  const home = pathname === '/'
   const standalone =
     pathname === '/mark-studies' || pathname === '/plate' || pathname === '/logo-marks'
 
-  if (standalone) return <main>{children}</main>
+  if (standalone) return <main id="main">{children}</main>
 
   return (
-    <>
-      {home ? null : <Navigation />}
-      <main>{children}</main>
+    <div className="flex min-h-screen flex-col">
+      <Navigation />
+      <main id="main" className="flex-1">
+        {children}
+      </main>
       <Footer />
-    </>
+    </div>
   )
 }

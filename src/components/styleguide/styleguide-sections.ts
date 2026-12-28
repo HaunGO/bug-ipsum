@@ -7,7 +7,7 @@ export const STYLEGUIDE_SECTIONS = [
   { id: 'buttons', label: 'Buttons' },
   { id: 'forms', label: 'Form controls' },
   { id: 'components', label: 'UI primitives' },
-  { id: 'anchor-system', label: 'Anchor system' },
+  { id: 'anchor-system', label: 'Layout' },
   { id: 'chrome-controls', label: 'Chrome controls' },
   { id: 'imagery', label: 'Photography' },
   { id: 'patterns', label: 'Patterns' },

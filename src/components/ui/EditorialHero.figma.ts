@@ -5,7 +5,7 @@ import figma from 'figma'
 import { EditorialHero } from './EditorialHero'
 
 export default {
-  example: figma.code`<EditorialHero />`,
+  example: figma.code`<EditorialHero initialIndex={10} specimenIndex={10} />`,
   id: 'editorial-hero',
   metadata: { nestable: false },
   imports: [EditorialHero],

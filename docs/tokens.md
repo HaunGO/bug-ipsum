@@ -15,17 +15,17 @@ The photographs carry the colour. The UI stays neutral apart from one accent, *s
 
 | Token | Value | Notes |
 |-------|-------|-------|
-| `--paper-50` | `#f7f7f4` | Input wells (plate) |
-| `--paper-100` | `#eeeeea` | Page (plate) |
-| `--paper-200` | `#e4e4de` | Raised panels (plate) |
-| `--paper-300` | `#c9cbc4` | Rules / borders (plate) |
-| `--ink-950` | `#0f1110` | Page (cabinet), primary text (plate), cabinet sunken wells |
-| `--ink-900` | `#181b19` | Raised panels (cabinet) |
-| `--ink-700` | `#343935` | Rules / borders (cabinet) |
-| `--ink-600` | `#4f544f` | Legacy mid ink |
-| `--ink-500` | `#858a86` | Muted text (cabinet) |
-| `--ink-400` | `#9da39c` | Legacy cabinet muted |
-| `--ink-100` | `#e9ebe6` | Primary text (cabinet) |
+| `--paper-50` | `#fdf8ef` | Input wells (plate) |
+| `--paper-100` | `#f8f0e2` | Page (plate) |
+| `--paper-200` | `#f1e7d5` | Raised panels (plate) |
+| `--paper-300` | `#cfc3ad` | Rules / borders (plate) |
+| `--ink-950` | `#1a1710` | Page (cabinet), primary text (plate), cabinet sunken wells |
+| `--ink-900` | `#242018` | Raised panels (cabinet) |
+| `--ink-700` | `#3d372b` | Rules / borders (cabinet) |
+| `--ink-600` | `#5a5243` | Legacy mid ink |
+| `--ink-500` | `#9a907d` | Muted text (cabinet) |
+| `--ink-400` | `#b3a994` | Legacy cabinet muted |
+| `--ink-100` | `#f1e9da` | Primary text (cabinet) |
 | `--pin-700` | `#1f6b4f` | Accent (plate) |
 | `--pin-300` | `#7fd1a8` | Accent (cabinet) |
 
@@ -41,7 +41,7 @@ The photographs carry the colour. The UI stays neutral apart from one accent, *s
 | `--line` | `border-line` | paper-300 | ink-700 |
 | `--accent` | `bg-accent` / `text-accent` | pin-700 | pin-300 |
 | `--on-accent` | `text-on-accent` | paper-50 | ink-950 |
-| `--radius-plate` | `rounded-plate` | 2px | 2px |
+| `--radius-plate` | `rounded-plate` | 8px | 8px |
 | `--ease-settle` | — | `cubic-bezier(0.2, 0.7, 0.2, 1)` | same |
 
 ### Contrast (WCAG 2.2 AA)
@@ -55,19 +55,19 @@ Approximate ratios, measured on the darkest surface each pair appears on:
 | Accent on raised (links, labels) | ~5.0:1 | ~10:1 |
 | On-accent text on accent (button) | ~5.9:1 | ~10:1 |
 
-There is no text on top of photographs anywhere, so there's no text-on-photo contrast to check.
+Collection tiles show a white caption over a dark gradient on hover or focus.
 
 ## Typography
 
 | Role | Family | Token / class | Use |
 |------|--------|---------------|-----|
-| Display | Fraunces (variable: opsz, SOFT, WONK) | `--font-display` / `font-display` | Brand, section headlines |
-| Text | Source Serif 4 (variable: opsz) | `--font-text` / `font-text` | Body copy, notes (default body font) |
-| Mono | Geist Mono | `--font-mono` / `font-mono` | URLs, parameters, catalog numbers, control labels |
+| Display | Playfair Display (normal + italic, weights 400–900) | `--font-display` / `font-display` | Brand, section headlines, specimen plate numbers |
+| Text | Source Serif 4 (variable: opsz) | `--font-text` / `font-text` | Body copy, kickers, notes (default body font) |
+| Mono | Geist Mono | `--font-mono` / `font-mono` | URLs, code, parameters, control labels |
 
-`.specimen-label` is the tracked uppercase mono caption (12px, `0.14em` tracking, muted) used for catalog numbers and parameter labels.
+`.specimen-label` is the tracked uppercase serif caption (12px, `0.16em` tracking, muted) used for catalog numbers and parameter labels.
 
-Composite text recipes (mirror Figma `typography.*` in the handoff JSON): `.type-section`, `.type-subsection`, `.type-lede`, `.type-lede-hero`, `.type-display-italic`. Hero wordmark stays a local `clamp()` on `HeroPlate`; builder title adds `lg:text-7xl` on top of `.type-section`.
+Composite text recipes (mirror Figma `typography.*` in the handoff JSON): `.type-section`, `.type-subsection`, `.type-lede`, `.type-lede-hero`, `.type-display-italic`.
 
 ## Spacing
 

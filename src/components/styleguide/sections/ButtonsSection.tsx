@@ -59,13 +59,13 @@ export function ButtonsSection() {
 
         <div className="grid gap-4 lg:grid-cols-2">
           <ThemePlate title="Plate" vars={plateThemeVars}>
-            <Button type="button">Build a URL</Button>
+            <Button type="button">Build a Bug</Button>
             <Button type="button" variant="quiet">
               Quiet
             </Button>
           </ThemePlate>
           <ThemePlate title="Cabinet" vars={cabinetThemeVars}>
-            <Button type="button">Build a URL</Button>
+            <Button type="button">Build a Bug</Button>
             <Button type="button" variant="quiet">
               Quiet
             </Button>

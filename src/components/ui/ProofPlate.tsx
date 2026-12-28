@@ -19,7 +19,7 @@ export function ProofPlate({ plate, className = '', style }: ProofPlateProps) {
           height={height}
           unoptimized
           loading="lazy"
-          className="h-auto w-full bg-muted"
+          className="h-auto w-full rounded-plate bg-muted"
         />
         <figcaption className="mt-2 flex flex-col gap-1">
           <code className="break-all font-mono text-sm text-foreground group-hover:underline group-hover:underline-offset-4">

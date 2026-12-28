@@ -20,7 +20,7 @@ function paintTheme(theme: Theme, persist: boolean) {
   root.classList.add(theme);
   document.querySelector('meta[name="theme-color"]')?.setAttribute(
     'content',
-    theme === 'dark' ? '#0f1110' : '#eeeeea',
+    theme === 'dark' ? '#1a1710' : '#f8f0e2',
   );
   if (persist) localStorage.setItem('theme', theme);
 }

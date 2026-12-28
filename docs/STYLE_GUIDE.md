@@ -1,24 +1,24 @@
 # Bug Ipsum — style guide (foundations)
 
-**Living UI:** [`/styleguide`](/styleguide) in the app (footer link only).  
+**Living UI:** [`/styleguide`](/styleguide) in the app.  
 **Tokens:** [`docs/tokens.md`](tokens.md), [`src/app/globals.css`](../src/app/globals.css), [`tailwind.config.ts`](../tailwind.config.ts).
 
 ## Principles
 
 1. **Real entomology, not stock.** All marketing imagery is from `public/images/bugs/only/` via `bugImages[]`. No generated, placeholder, or third-party photo URLs on product surfaces.
 2. **Plate and cabinet.** Light = warm mount board (`:root`). Dark = ink cabinet (`html.dark`). Semantic tokens only in components; primitives are for Figma import.
-3. **Viewport wins on the homepage hero.** The `ha-*` anchor system caps layout at `100dvw` × `100dvh`. Specimen panel stays top-right at every size.
-4. **Stateful chrome.** Theme and page-view controls use real semantics (`role="switch"`, scroll targets)—not decorative toggles.
-5. **Editorial typography.** Fraunces / Instrument Serif for display; Source Serif 4 for text; Geist Mono for labels and API chrome.
+3. **Field-guide paper.** Warm paper, ink type and fine rules frame the photographs. Botanical engravings are decorative only.
+4. **Stateful chrome.** The theme control uses real semantics (`role="switch"`).
+5. **Editorial typography.** Playfair Display for display (headlines, wordmark, specimen titles); Source Serif 4 for body and labels; Geist Mono for code and URLs. Specimen numbers use lining figures (`.fg-num`).
 
 ## Typography
 
 | Role | Font | Tailwind | Use |
 |------|------|----------|-----|
-| Display lockup | Fraunces | `font-display` | Wordmark, large headings |
-| Editorial hero | Instrument Serif | `font-editorial` | “Bugs”, specimen names |
-| Body | Source Serif 4 | `font-text` | Lede, descriptions |
-| Mono | Geist Mono | `font-mono` | Specimen no., API, controls |
+| Display | Playfair Display | `font-display` | Wordmark, headings, specimen numbers |
+| Editorial | Instrument Serif | `font-editorial` | Legacy `/plate` page |
+| Body | Source Serif 4 | `font-text` | Lede, descriptions, kickers |
+| Mono | Geist Mono | `font-mono` | URLs, code, API parameters |
 
 Utility classes: `.type-section`, `.type-subsection`, `.type-lede`, `.specimen-label` (see globals).
 
@@ -33,44 +33,41 @@ Photographs supply hue; UI stays neutral.
 Base unit 4px. Preferred steps: 4, 8, 12, 16, 24, 32, 40, 48, 64 (`docs/tokens.md`).  
 Content max widths: hero shell `1440px`, style guide panels `max-w-3xl` / `4xl`.
 
-## Homepage anchor system (`ha-*`)
-
-CSS variables on `:root`: `--ha-nav-block`, `--ha-copy-reserve`, `--ha-body-height`, `--ha-anchor-width`, `--ha-corner-size`, `--ha-copy-max`, `--ha-grid-gap`.
+## Field-guide layout (`fg-*`)
 
 | Class | Purpose |
 |-------|---------|
-| `.ha-page` | Page wrapper; `max-width: 100dvw`; no horizontal scroll |
-| `.ha-shell` | Hero viewport shell (`100dvh`) |
-| `.ha-body` | Hero content area under nav |
-| `.ha-anchor` | Top-right specimen panel (always present) |
-| `.ha-anchor__media`, `__corners`, `__corner`, `__meta` | Photo mount + corners + caption |
-| `.ha-copy` | Headline column; scrolls inside body height on small viewports |
-| `.ha-feature-specimen` | Feature-strip catalog thumbnail |
-| `.ha-type-feature` | Homepage typographic catalog band (count + statement) |
+| `.fg-shell` | Shared 1440px page column |
+| `.fg-rule-double` | Thick-and-thin periodical section rule |
+| `.fg-num` | Lining figures for specimen numbers |
+| `.fg-kicker` | 11px tracked uppercase labels |
+| `.fg-kicker` | Tracked serif capitals for specimen labels |
+| `.fg-rule` | Ink rule between sections |
+| `.fg-hero-photo` | Fades the hero photograph into the paper |
+| `.fg-specimen-card` | Double-ruled specimen card |
+| `BotanicalEngraving` | Traced engravings from `public/botanical/*.webp` |
+| `.fg-code` | Code sample block |
 
 Implementation: `src/components/ui/EditorialHero.tsx`, `src/app/globals.css` (`@layer components`).
 
 ## Chrome controls
 
-| Class / component | Role |
-|-------------------|------|
-| `.theme-control` | Fixed plate ↔ cabinet switch (`ThemeToggle`, `role="switch"`, `aria-checked`) |
-| `.ha-view-control` | Fixed “next view” on homepage (`HomepageViewNavigator`) |
+| Component | Role |
+|-----------|------|
+| `ThemeToggle` | Butterfly button in the footer (`role="switch"`, `aria-checked`) |
 | `ThemeProvider` | Paints `html.light` / `html.dark`, persists to `localStorage` |
-
-Theme control uses `right: calc(safe-area + 1.5em)` for scrollbar clearance.
 
 ## Imagery
 
 - **Catalog:** `src/lib/bug-images.ts` — order is API-stable (`?image=N`).
-- **Homepage picks:** `src/lib/homepage-specimens.ts` — hero default index `10`, collection tiles, feature specimens.
+- **Homepage picks:** `src/lib/homepage-specimens.ts` — `APPROVED_HERO_SPECIMENS` (one opens the hero at random per load), the builder default `10`, and collection tiles.
 - **Paths:** `specimenPhotoPath(index)` → `/images/bugs/only/<file>`.
 - **Labels:** `filenameToLabel`, `formatPlateNumber` in `src/lib/specimen-labels.ts`.
 - **Alt text:** Name + “BugIpsum collection” / catalog context; decorative thumbs use `sr-only` specimen name.
 
 ## Component patterns
 
-- **Navigation / footer:** `mainSiteNav`; Style Guide footer-only (`src/lib/site-nav.ts`).
+- **Navigation / footer:** `siteNav` in both (`src/lib/site-nav.ts`).
 - **Wordmark:** `Wordmark` size presets `nav` \| `footer` \| `plate`.
 - **Buttons:** shadcn `Button` — default (ink fill) and `outline` on plate.
 - **Cards:** shadcn `Card` on raised surface; hairline borders `border-border`.
@@ -78,7 +75,7 @@ Theme control uses `right: calc(safe-area + 1.5em)` for scrollbar clearance.
 
 ## Figma
 
-Approved homepage frame: `docs/figma/homepage-code-handoff.md` (file `eoEasW5XkZ54fXEwS5yE6P`). Code may diverge on hero headline per product freeze; tokens should still align.
+The earlier refresh frame is recorded in `docs/figma/homepage-code-handoff.md` (file `eoEasW5XkZ54fXEwS5yE6P`). The field-guide design now lives in code.
 
 ## Audit
 
