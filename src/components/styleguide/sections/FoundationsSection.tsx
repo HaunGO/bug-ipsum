@@ -18,7 +18,7 @@ const PILLARS = [
   },
   {
     title: 'Real controls',
-    body: 'The theme switch and specimen controls expose correct ARIA and drive real state.',
+    body: 'Specimen controls expose correct ARIA and drive real state.',
   },
 ] as const
 
@@ -49,7 +49,7 @@ export function FoundationsSection() {
         <CardContent className="p-6 font-mono text-xs leading-relaxed text-muted-foreground">
           <p className="specimen-label text-foreground">Source chain</p>
           <p className="mt-3">Figma variables → globals.css primitives & semantics → tailwind.config.ts → components</p>
-          <p className="mt-2">Living specimens: toggle plate/cabinet on this page before judging color tokens.</p>
+          <p className="mt-2">Living specimens: judge color tokens against the plate and cabinet previews on this page.</p>
         </CardContent>
       </Card>
     </Section>

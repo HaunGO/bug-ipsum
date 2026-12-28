@@ -8,7 +8,7 @@
 1. **Real entomology, not stock.** All marketing imagery is from `public/images/bugs/only/` via `bugImages[]`. No generated, placeholder, or third-party photo URLs on product surfaces.
 2. **Plate and cabinet.** Light = warm mount board (`:root`). Dark = ink cabinet (`html.dark`). Semantic tokens only in components; primitives are for Figma import.
 3. **Field-guide paper.** Warm paper, ink type and fine rules frame the photographs. Botanical engravings are decorative only.
-4. **Stateful chrome.** The theme control uses real semantics (`role="switch"`).
+4. **Stateful chrome.** Interactive controls use real semantics and drive real state.
 5. **Editorial typography.** Playfair Display for display (headlines, wordmark, specimen titles); Source Serif 4 for body and labels; Geist Mono for code and URLs. Specimen numbers use lining figures (`.fg-num`).
 
 ## Typography
@@ -54,7 +54,6 @@ Implementation: `src/components/ui/EditorialHero.tsx`, `src/app/globals.css` (`@
 
 | Component | Role |
 |-----------|------|
-| `ThemeToggle` | Butterfly button in the footer (`role="switch"`, `aria-checked`) |
 | `ThemeProvider` | Paints `html.light` / `html.dark`, persists to `localStorage` |
 
 ## Imagery
