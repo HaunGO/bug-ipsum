@@ -20,9 +20,9 @@ export function HomepageClosingBand() {
       />
       <div className="fg-shell relative">
         <p className="font-display text-[clamp(2.5rem,11vw,4rem)] lg:text-[clamp(2.6rem,7vw,5.75rem)] lg:leading-[0.95] font-black leading-[0.95] tracking-[-0.03em]">
-          More than a bug,
+          It&apos;s not a Bug..
           <br />
-          <span className="italic">a feature.</span>
+          <span className="italic">.. it&apos;s a Feature.</span>
         </p>
         <div className="mt-5 flex flex-col items-center gap-3 lg:mt-10 lg:gap-4">
           <Button
