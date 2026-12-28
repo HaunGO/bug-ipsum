@@ -7,16 +7,16 @@ import { BrandLockup } from '@/components/ui/Wordmark'
 export function Footer() {
   return (
     <footer className="fg-shell">
-      <div className="fg-rule flex flex-col gap-5 border-t py-6 lg:h-20 lg:flex-row lg:items-center lg:justify-between lg:py-0">
+      <div className="fg-rule grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 border-t py-4 lg:flex lg:h-20 lg:justify-between lg:gap-5 lg:py-0">
         <BrandLockup size="footer" />
-        <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-7 gap-y-2">
+        <nav aria-label="Footer" className="order-last col-span-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 lg:order-none lg:gap-x-7 lg:gap-y-2">
           {siteNav.map((item) => (
             <Link key={item.href} href={item.href} className="fg-nav-link">
               {item.label}
             </Link>
           ))}
         </nav>
-        <div className="-ml-2 flex items-center gap-2 lg:ml-0 lg:-mr-2">
+        <div className="-mr-2 flex items-center gap-1 lg:gap-2">
           <a
             href="https://github.com/HaunGO/bug-ipsum"
             target="_blank"

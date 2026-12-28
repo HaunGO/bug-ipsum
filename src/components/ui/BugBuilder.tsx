@@ -121,14 +121,14 @@ export function BugBuilder() {
 
   return (
     <section id="builder" aria-label="Build a Bug">
-      <div className="fg-shell pb-16 lg:pb-24">
+      <div className="fg-shell pb-8 lg:pb-24">
         <CopyUrlField origin={origin} path={path} />
 
-        <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-3 grid gap-5 lg:mt-6 lg:grid-cols-12 lg:gap-12">
           {/* Preview */}
           <div className="lg:order-2 lg:col-span-7">
             <div className="lg:sticky lg:top-24">
-              <div className="relative flex h-[min(52svh,420px)] items-center justify-center overflow-hidden rounded-[16px] border border-border bg-card p-4 sm:p-6 lg:h-[min(70svh,600px)]">
+              <div className="relative -mx-4 flex min-h-48 items-center justify-center overflow-hidden bg-card sm:-mx-6 lg:mx-0 lg:h-[min(70svh,600px)] lg:rounded-[16px] lg:border lg:border-border lg:p-6">
                 {failedSrc === previewSrc ? (
                   <p className="max-w-xs text-center text-muted-foreground">
                     That one didn&apos;t develop. Check the size and tint, then try again.
@@ -143,11 +143,11 @@ export function BugBuilder() {
                     unoptimized
                     onLoad={() => setLoadedSrc(previewSrc)}
                     onError={() => setFailedSrc(previewSrc)}
-                    className={`motion-preview h-auto max-h-full w-auto max-w-full ${isDeveloping ? 'opacity-40' : 'opacity-100'}`}
+                    className={`motion-preview h-auto max-h-[70svh] w-full object-contain lg:max-h-full lg:w-auto lg:max-w-full ${isDeveloping ? 'opacity-40' : 'opacity-100'}`}
                   />
                 )}
               </div>
-              <div className="mt-3 flex items-baseline justify-between gap-4">
+              <div className="mt-2 flex items-baseline justify-between gap-4 lg:mt-3">
                 <span className="specimen-label">
                   {width} × {height} px
                   {specimen === null ? ' · random' : ` · ${formatPlateNumber(specimen)}`}
@@ -163,10 +163,10 @@ export function BugBuilder() {
           </div>
 
           {/* Controls */}
-          <div className="space-y-10 lg:order-1 lg:col-span-5">
+          <div className="space-y-6 lg:order-1 lg:col-span-5 lg:space-y-10">
             <fieldset>
               <legend className="specimen-label">Specimen</legend>
-              <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <div className="mt-1 flex lg:mt-2 flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <p className="font-display text-2xl">
                   {specimen === null ? 'Any bug, at random' : getSpecimenLabel(specimen)}
                 </p>
@@ -182,7 +182,7 @@ export function BugBuilder() {
                   Random bug
                 </label>
               </div>
-              <div className="mt-3 grid grid-cols-7 gap-2">
+              <div className="mt-2 grid grid-cols-7 gap-1 sm:grid-cols-[repeat(14,minmax(0,1fr))] lg:mt-3 lg:grid-cols-7 lg:gap-2">
                 {bugImages.map((filename, index) => {
                   const label = getSpecimenLabel(index);
                   return (
@@ -265,7 +265,7 @@ export function BugBuilder() {
 
             <fieldset>
               <legend className="specimen-label">Effects</legend>
-              <div className="mt-3 space-y-5">
+              <div className="mt-2 grid gap-y-4 md:grid-cols-2 md:gap-x-8 lg:mt-3 lg:grid-cols-1 lg:gap-y-5">
                 {EFFECTS.map(({ key, label, ticks }) => {
                   const value = effects[key];
                   const id = `builder-${key}`;

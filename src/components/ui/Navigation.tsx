@@ -28,7 +28,7 @@ export function Navigation() {
 
   return (
     <header className="fg-shell relative z-30">
-      <div className="fg-rule flex h-[72px] items-center justify-between gap-6 border-b">
+      <div className="fg-rule flex h-16 items-center lg:h-[72px] justify-between gap-6 border-b">
         <BrandLockup />
         <nav aria-label="Main" className="hidden items-center gap-5 lg:flex xl:gap-7">
           {siteNav.map((item) => (
@@ -62,20 +62,20 @@ export function Navigation() {
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="fg-rule absolute inset-x-0 top-[72px] flex flex-col gap-1 border-b bg-background px-5 pb-6 pt-3 shadow-lg sm:px-8 lg:hidden"
+          className="fg-rule absolute inset-x-0 top-16 flex flex-col gap-0 border-b bg-background px-4 pb-4 pt-2 shadow-lg sm:px-6 lg:hidden"
         >
           {siteNav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={pathname === item.href ? 'page' : undefined}
-              className="fg-nav-link py-2.5 text-lg"
+              className="fg-nav-link py-2 text-lg"
               onClick={() => setOpen(false)}
             >
               {item.label}
             </Link>
           ))}
-          <Button asChild className="mt-3">
+          <Button asChild className="mt-2">
             <Link href={BUILDER_HREF} onClick={() => setOpen(false)}>
               Build a Bug <ArrowRight aria-hidden className="size-4" />
             </Link>

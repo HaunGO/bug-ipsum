@@ -15,7 +15,7 @@ export default function ExamplesPage() {
       <PageHeader kicker="Lab proofs" title="Every parameter," emphasis="proven.">
         <p>Each plate is a live request to the API. Select one to open its exact URL.</p>
       </PageHeader>
-      <div className="fg-shell space-y-16 pb-16 lg:space-y-24 lg:pb-24">
+      <div className="fg-shell space-y-8 pb-8 lg:space-y-24 lg:pb-24">
         {labProofs.map((proof, index) => (
           <LabProofSection key={proof.id} proof={proof} number={String(index + 1).padStart(2, '0')} />
         ))}

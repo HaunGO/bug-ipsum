@@ -47,6 +47,11 @@ export function heroPlatePath(index: number): string {
   return `/images/hero/${specimenNumber(index)}.webp`
 }
 
+/** Phone hero plate — the same cutout, filling a square frame. */
+export function heroMobilePlatePath(index: number): string {
+  return `/images/hero/mobile/${specimenNumber(index)}.webp`
+}
+
 export function specimenNumber(index: number): string {
   return String(index).padStart(3, '0')
 }

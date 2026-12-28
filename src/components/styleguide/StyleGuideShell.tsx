@@ -30,18 +30,18 @@ export function StyleGuideShell({ children }: { children: ReactNode }) {
   }, [])
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background pb-10 lg:pb-24">
       <StyleGuideHero />
 
-      <div className="mx-auto max-w-[1440px] px-6 lg:px-14">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-14">
         <div className="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-x-14 xl:grid-cols-[14rem_minmax(0,1fr)] xl:gap-x-20">
-          <aside className="mb-8 lg:mb-0 lg:pt-12">
+          <aside className="mb-4 lg:mb-0 lg:pt-12">
             <nav aria-label="Style guide sections" className="lg:sticky lg:top-28">
               <p className="specimen-label">Index</p>
               <p className="mt-2 hidden font-mono text-[10px] leading-relaxed text-muted-foreground lg:block">
                 {STYLEGUIDE_SECTIONS.length} sections · scroll-linked
               </p>
-              <ul className="mt-4 flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:pb-0">
+              <ul className="mt-2 flex gap-2 lg:mt-4 overflow-x-auto pb-2 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:pb-0">
                 {STYLEGUIDE_SECTIONS.map(({ id, label }, index) => (
                   <li key={id} className="shrink-0 lg:shrink">
                     <a
@@ -70,7 +70,7 @@ export function StyleGuideShell({ children }: { children: ReactNode }) {
             </nav>
           </aside>
 
-          <div className="styleguide-panel min-w-0 border-t-0 px-5 py-10 sm:px-8 sm:py-12 lg:max-w-4xl lg:border-t lg:px-10 lg:py-14">
+          <div className="styleguide-panel min-w-0 border-t-0 px-4 py-6 sm:px-8 sm:py-8 lg:max-w-4xl lg:border-t lg:px-10 lg:py-14">
             {children}
           </div>
         </div>

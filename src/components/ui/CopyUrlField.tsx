@@ -52,13 +52,13 @@ export function CopyUrlField({ origin, path, className = '' }: CopyUrlFieldProps
     <div className={className}>
       <div
         data-copied={status === 'copied'}
-        className="flex flex-col gap-3 rounded-plate border-2 border-border bg-muted p-3 transition-colors data-[copied=true]:border-primary sm:flex-row sm:items-center sm:p-4"
+        className="flex flex-col gap-2 rounded-plate border-2 border-border bg-muted p-2.5 transition-colors data-[copied=true]:border-primary sm:flex-row sm:items-center sm:gap-3 sm:p-3 lg:p-4"
       >
         <code
           ref={urlRef}
           id="generated-url"
           aria-label="Generated image URL"
-          className="min-w-0 flex-1 break-all font-mono text-base leading-relaxed sm:text-lg"
+          className="min-w-0 flex-1 break-all font-mono text-sm leading-snug sm:text-[15px] lg:text-lg lg:leading-7"
         >
           {/* inline-block keeps the path whole and wraps the query as a unit on narrow screens */}
           <span className="inline-block">
@@ -92,7 +92,7 @@ export function CopyUrlField({ origin, path, className = '' }: CopyUrlFieldProps
           </Button>
         </div>
       </div>
-      <p role="status" aria-live="polite" className="mt-2 min-h-5 font-mono text-xs text-muted-foreground">
+      <p role="status" aria-live="polite" className="mt-1.5 font-mono text-xs text-muted-foreground empty:mt-0 lg:mt-2 lg:min-h-5 lg:empty:mt-2">
         {status === 'copied' && 'Copied to your clipboard. Paste it anywhere an image goes.'}
         {status === 'failed' && 'Clipboard is blocked here — the URL is selected, press Ctrl/⌘ + C.'}
       </p>

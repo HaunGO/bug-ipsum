@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+@property --hero-scale {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
 /*
  * Tokens: primitives are raw values, semantic tokens are what components use.
  * Light = "plate" (mount board), dark = "cabinet". Shadcn theme vars alias semantics.
@@ -130,7 +136,7 @@
   }
 
   .fg-shell {
-    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-12;
   }
 
   .fg-kicker {
@@ -152,7 +158,7 @@
     border-color: var(--rule);
   }
 
-  /* Plates are 1800x1216 with the insect clear of both columns, so they are never cropped above md. */
+  /* Square mobile plate on phones, a crop on portrait tablets, the whole 1800x1216 plate on desktop. */
   .fg-hero-plate {
     position: relative;
     width: 100%;
@@ -166,29 +172,57 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 6% 50%;
-    mask-image: linear-gradient(to bottom, transparent, #000 14%);
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%);
+    object-position: 50% 50%;
+    mask-image: linear-gradient(to bottom, transparent, #000 4%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 4%);
   }
 
   @media (min-width: 768px) {
     .fg-hero-plate {
-      aspect-ratio: 1800 / 1216;
+      aspect-ratio: 4 / 3;
+      max-height: 78svh;
+    }
+
+    .fg-hero-plate__photo {
+      object-position: 0% 60%;
+      mask-image: linear-gradient(to bottom, transparent, #000 8%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%);
     }
   }
 
-  @media (min-width: 1280px) {
+  @media (min-width: 1024px) {
     .fg-hero-plate {
       position: absolute;
       top: 0;
       right: -80px;
       width: auto;
       height: 100%;
+      max-height: none;
+      aspect-ratio: 1800 / 1216;
     }
 
     .fg-hero-plate__photo {
       mask-image: linear-gradient(to right, transparent, #000 8%);
       -webkit-mask-image: linear-gradient(to right, transparent, #000 8%);
+    }
+  }
+
+  /* Scale the 1280px desktop composition down to fit smaller desktop windows. */
+  @media (min-width: 1024px) and (max-width: 1279.98px) {
+    .fg-hero {
+      container-type: inline-size;
+    }
+
+    /* 1184px is the content width of the 1280px layout inside its 3rem gutters. */
+    .fg-hero__scaler {
+      --hero-scale: tan(atan2(100cqw - 6rem, 1184px));
+    }
+
+    .fg-hero__stage {
+      width: calc(1184px + 6rem / var(--hero-scale));
+      max-width: none;
+      padding-inline: calc(3rem / var(--hero-scale));
+      zoom: var(--hero-scale);
     }
   }
 
@@ -200,14 +234,31 @@
   }
 
   .fg-specimen-card {
-    @apply rounded-[16px] border bg-muted p-1.5;
-    border-color: color-mix(in srgb, var(--text-primary) 18%, transparent);
-    box-shadow: 0 18px 40px -24px rgba(26, 23, 16, 0.55);
+    @apply border-y bg-muted;
+    border-color: var(--rule);
   }
 
   .fg-specimen-card__inner {
-    @apply rounded-[11px] border px-5 pb-4 pt-5;
-    border-color: color-mix(in srgb, var(--text-primary) 45%, transparent);
+    @apply px-4 py-2.5 sm:px-6;
+  }
+
+  @media (min-width: 1024px) {
+    .fg-specimen-card {
+      @apply rounded-[16px] border p-1.5;
+      border-color: color-mix(in srgb, var(--text-primary) 18%, transparent);
+      box-shadow: 0 18px 40px -24px rgba(26, 23, 16, 0.55);
+    }
+
+    .fg-specimen-card__inner {
+      @apply rounded-[11px] border px-5 pb-4 pt-5;
+      border-color: color-mix(in srgb, var(--text-primary) 45%, transparent);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .fg-proof-justified:last-child {
+      flex-basis: 100% !important;
+    }
   }
 
   .fg-nav-link {
@@ -220,7 +271,7 @@
   }
 
   .fg-code {
-    @apply overflow-x-auto rounded-plate border border-border bg-muted p-4 font-mono text-sm leading-relaxed text-foreground;
+    @apply overflow-x-auto whitespace-pre-wrap break-words rounded-plate border border-border bg-muted p-3 font-mono text-xs leading-relaxed text-foreground sm:text-sm sm:leading-relaxed lg:whitespace-pre lg:p-4;
   }
 
   .section-block {
@@ -234,7 +285,7 @@
   }
 
   .type-subsection {
-    @apply font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl;
+    @apply font-display text-[1.65rem] font-bold tracking-[-0.025em] sm:text-3xl lg:text-4xl;
     font-weight: 700;
     line-height: 0.95;
   }

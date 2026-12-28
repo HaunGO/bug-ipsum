@@ -4,18 +4,23 @@
  *
  * 1. Subject masks (macOS Vision):  swift scripts/hero-plates/mask.swift <maskDir> public/images/bugs/only/*.jpg
  * 2. Plates:                        node scripts/hero-plates/build.mjs <maskDir> [index ...]
+ * 3. Mobile plates:                 node scripts/hero-plates/build.mjs <maskDir> --mobile [index ...]
  */
 import fs from 'node:fs'
 import path from 'node:path'
 import sharp from 'sharp'
 
-const [maskDir, ...only] = process.argv.slice(2)
-const W = 1800
-const H = 1216
+const args = process.argv.slice(2)
+const MOBILE = args.includes('--mobile')
+const [maskDir, ...only] = args.filter((a) => a !== '--mobile')
+const W = MOBILE ? 1080 : 1800
+const H = MOBILE ? 1080 : 1216
 const LOW = 8
 // Where the insect sits on the canvas, as fractions: clear of the headline and the specimen card.
 const BOX = { cx: 0.35, cy: 0.52, w: 0.55, h: 0.88 }
-const OUT = 'public/images/hero'
+// On phones the insect fills the frame.
+const MOBILE_BOX = { cx: 0.5, cy: 0.51, w: 0.94, h: 0.92 }
+const OUT = MOBILE ? 'public/images/hero/mobile' : 'public/images/hero'
 
 // Background dissolve. `start`/`end` set where the photo fades in (lower shows more of it);
 // `top` is how far it fades in from the top edge; `edge` softens the photo's own borders;
@@ -113,7 +118,7 @@ async function recoverLimbs(photo, maskFile, corridors) {
 async function build(index) {
   const file = files[index]
   const tweak = OVERRIDES[index] ?? {}
-  const box = { ...BOX, ...tweak.box }
+  const box = MOBILE ? MOBILE_BOX : { ...BOX, ...tweak.box }
   let photo = sharp(path.join('public/images/bugs/only', file)).rotate()
   if (tweak.tone) photo = photo.modulate(tweak.tone)
   const { data: probe, info } = await photo.clone().removeAlpha().toBuffer({ resolveWithObject: true })
@@ -188,7 +193,9 @@ async function build(index) {
       const sharpness = Math.max(inside(x, y, FADE.edge), 0)
       const n = noise(u, v)
       const reach = u * 1.05 + v * 0.42 + n * 0.22
-      const veil = smooth(FADE.start, FADE.end, reach) * smooth(-0.02, FADE.top, v + u * 0.12 + n * 0.1) * smooth(0, 0.18, u + n * 0.06)
+      const veil = MOBILE
+        ? smooth(0, 0.36, v + u * 0.08 + n * 0.16)
+        : smooth(FADE.start, FADE.end, reach) * smooth(-0.02, FADE.top, v + u * 0.12 + n * 0.1) * smooth(0, 0.18, u + n * 0.06)
       const subject = m * inside(x, y, 60)
       out[i * 4 + 3] = Math.round(255 * (subject + (1 - subject) * veil))
       const near = [0, 1, 2].map((c) => rgb[i * 3 + c] * sharpness + far[i * 3 + c] * (1 - sharpness))
