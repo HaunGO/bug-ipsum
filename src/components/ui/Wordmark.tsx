@@ -64,13 +64,13 @@ export function Wordmark({
 
 export function BrandLockup({ size = 'nav' }: { size?: 'nav' | 'footer' }) {
   return (
-    <div className="flex min-w-0 items-center gap-4 sm:gap-5">
-      <Wordmark size={size} />
-      <span aria-hidden className="hidden h-7 w-px bg-foreground opacity-50 md:block lg:hidden xl:block" />
+    <div className="flex min-w-0 items-center gap-3 sm:gap-5 lg:shrink-0">
+      <Wordmark size={size} className="shrink-0" />
+      <span aria-hidden className="h-7 w-px shrink-0 bg-foreground opacity-50" />
       <p
         className={cn(
-          'fg-kicker hidden whitespace-nowrap font-bold tracking-[0.18em] md:block lg:hidden xl:block',
-          size === 'nav' ? 'text-base' : 'text-sm',
+          'fg-kicker min-w-0 max-w-[9.5em] font-bold leading-tight tracking-[0.14em] sm:max-w-none sm:whitespace-nowrap sm:tracking-[0.18em]',
+          size === 'nav' ? 'text-[11px] sm:text-sm sm:leading-5 md:text-base md:leading-6' : 'text-[10px] sm:text-xs sm:leading-4 md:text-sm md:leading-5',
         )}
       >
         A buggy little API.

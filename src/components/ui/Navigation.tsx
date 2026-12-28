@@ -28,7 +28,7 @@ export function Navigation() {
 
   return (
     <header className="fg-shell relative z-30">
-      <div className="fg-rule flex h-16 items-center lg:h-[72px] justify-between gap-6 border-b">
+      <div className="fg-rule flex h-16 items-center lg:h-[72px] justify-between gap-2 sm:gap-6 border-b">
         <BrandLockup />
         <nav aria-label="Main" className="hidden items-center gap-5 lg:flex xl:gap-7">
           {siteNav.map((item) => (
@@ -49,7 +49,7 @@ export function Navigation() {
         </nav>
         <button
           type="button"
-          className="inline-flex size-11 items-center justify-center rounded-plate lg:hidden"
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-plate lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? 'Close menu' : 'Open menu'}
