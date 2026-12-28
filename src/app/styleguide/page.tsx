@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { StyleGuideShell } from '@/components/styleguide/StyleGuideShell'
-import { IntroSection } from '@/components/styleguide/sections/IntroSection'
+import { FoundationsSection } from '@/components/styleguide/sections/FoundationsSection'
 import { ColorsSection } from '@/components/styleguide/sections/ColorsSection'
 import { TypographySection } from '@/components/styleguide/sections/TypographySection'
 import { SpacingSection } from '@/components/styleguide/sections/SpacingSection'
@@ -8,18 +8,22 @@ import { BordersSection } from '@/components/styleguide/sections/BordersSection'
 import { ButtonsSection } from '@/components/styleguide/sections/ButtonsSection'
 import { FormsSection } from '@/components/styleguide/sections/FormsSection'
 import { ComponentsSection } from '@/components/styleguide/sections/ComponentsSection'
+import { AnchorSystemSection } from '@/components/styleguide/sections/AnchorSystemSection'
+import { ChromeControlsSection } from '@/components/styleguide/sections/ChromeControlsSection'
+import { ImagerySection } from '@/components/styleguide/sections/ImagerySection'
+import { PatternsSection } from '@/components/styleguide/sections/PatternsSection'
 import { AuditSection } from '@/components/styleguide/sections/AuditSection'
 
 export const metadata: Metadata = {
-  title: 'Living design system — Bug Ipsum',
+  title: 'Style guide — Bug Ipsum',
   description:
-    'Editorial reference for plate and cabinet themes: color semantics, typography, spacing, components, and system audit.',
+    'Foundational design system: plate and cabinet tokens, ha-* layout, chrome controls, bug photography rules, and component patterns.',
 }
 
 export default function StyleGuidePage() {
   return (
     <StyleGuideShell>
-      <IntroSection />
+      <FoundationsSection />
       <ColorsSection />
       <TypographySection />
       <SpacingSection />
@@ -27,6 +31,10 @@ export default function StyleGuidePage() {
       <ButtonsSection />
       <FormsSection />
       <ComponentsSection />
+      <AnchorSystemSection />
+      <ChromeControlsSection />
+      <ImagerySection />
+      <PatternsSection />
       <AuditSection />
     </StyleGuideShell>
   )

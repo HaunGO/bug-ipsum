@@ -7,6 +7,7 @@ type Theme = 'light' | 'dark';
 interface ThemeContextType {
   theme: Theme;
   setTheme: (theme: Theme) => void;
+  toggleTheme: () => void;
   resolvedTheme: 'light' | 'dark';
   mounted: boolean;
 }
@@ -35,8 +36,24 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setThemeState(next);
   }
 
+  function toggleTheme() {
+    setTheme(theme === 'dark' ? 'light' : 'dark');
+  }
+
   useEffect(() => {
     setMounted(true);
+    try {
+      const stored = localStorage.getItem('theme');
+      if (stored === 'dark' || stored === 'light') {
+        chosen.current = true;
+        setThemeState(stored);
+        setResolvedTheme(stored);
+        paintTheme(stored, false);
+        return;
+      }
+    } catch {
+      /* ignore storage */
+    }
     paintTheme('light', false);
   }, []);
 
@@ -47,7 +64,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, [theme, mounted]);
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, resolvedTheme, mounted }}>
+    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme, resolvedTheme, mounted }}>
       {children}
     </ThemeContext.Provider>
   );

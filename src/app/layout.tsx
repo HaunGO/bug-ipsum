@@ -53,7 +53,7 @@ export const viewport: Viewport = {
   themeColor: "#eeeeea",
 };
 
-// Every load starts light. A stored or system preference is not applied until the visitor uses the toggle.
+// HTML boots light for first paint; ThemeProvider restores saved plate/cabinet choice after mount.
 const themeBootScript = `(function(){try{document.documentElement.classList.remove('dark');document.documentElement.classList.add('light');}catch(e){}})();`;
 
 export default function RootLayout({

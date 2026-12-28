@@ -1,6 +1,6 @@
 # Design tokens
 
-**Living reference:** run the app and open `/styleguide` for specimens, shadcn mapping, and system audit notes.
+**Living reference:** run the app and open `/styleguide` (footer link). Canonical foundations: [`docs/STYLE_GUIDE.md`](STYLE_GUIDE.md).
 
 Source: [`src/app/globals.css`](../src/app/globals.css), mapped into Tailwind in [`tailwind.config.ts`](../tailwind.config.ts). shadcn theme variables alias the same semantics (see style guide).
 

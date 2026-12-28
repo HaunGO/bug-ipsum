@@ -1,10 +1,10 @@
 import Link from 'next/link'
 
-import { SPECIMEN_COUNT, bugImages } from '@/lib/bug-images'
+import { SPECIMEN_COUNT } from '@/lib/bug-images'
+import { HOMEPAGE_COLLECTION_TILES, specimenPhotoPath } from '@/lib/homepage-specimens'
 import { filenameToLabel } from '@/lib/specimen-labels'
+import { getImageByIndex } from '@/lib/bug-images'
 import { Button } from '@/components/ui/button'
-
-const TILES = [10, 25, 6, 14]
 
 function plate(index: number) {
   return String(index).padStart(3, '0')
@@ -53,14 +53,14 @@ export function CollectionBand() {
       </div>
 
       <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        {TILES.map((index) => {
-          const file = bugImages[index]
+        {HOMEPAGE_COLLECTION_TILES.map((index) => {
+          const file = getImageByIndex(index)
           const label = filenameToLabel(file)
           return (
             <li key={file}>
               <img
-                src={`/images/bugs/only/${file}`}
-                alt={label}
+                src={specimenPhotoPath(index)}
+                alt={`${label} — specimen ${index} in the BugIpsum catalog`}
                 className="aspect-[204/314] w-full rounded-[16px] object-cover"
               />
               <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.06em]">

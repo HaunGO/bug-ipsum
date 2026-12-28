@@ -1,38 +1,60 @@
-'use client';
+'use client'
 
-import { Moon, Sun } from 'lucide-react';
+import { useId } from 'react'
 
-import { useTheme } from '../../lib/theme';
-
-const corner =
-  'fixed top-2 right-2 z-30 m-0 p-0';
+import { useTheme } from '../../lib/theme'
 
 export function ThemeToggle() {
-  const { theme, setTheme, mounted } = useTheme();
-
-  const isDark = theme === 'dark';
+  const { resolvedTheme, toggleTheme, mounted } = useTheme()
+  const labelId = useId()
+  const isCabinet = resolvedTheme === 'dark'
 
   if (!mounted) {
-    return <div className={`${corner} size-3.5`} aria-hidden="true" />;
+    return (
+      <div
+        className="theme-control theme-control--pending"
+        role="switch"
+        aria-checked={false}
+        aria-busy="true"
+        aria-labelledby={labelId}
+        aria-disabled="true"
+      >
+        <span id={labelId} className="theme-control__legend">
+          Color mode
+        </span>
+        <span className="theme-control__track" aria-hidden>
+          <span className="theme-control__thumb" />
+        </span>
+      </div>
+    )
   }
 
   return (
     <button
       type="button"
-      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      className={`${corner} inline-flex items-center gap-1 rounded-none text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring`}
+      role="switch"
+      className="theme-control"
+      aria-checked={isCabinet}
+      aria-labelledby={labelId}
+      onClick={toggleTheme}
     >
-      <Sun
-        aria-hidden
-        strokeWidth={isDark ? 1.5 : 2.25}
-        className={`size-3.5 ${isDark ? 'text-muted-foreground' : 'text-foreground'}`}
-      />
-      <Moon
-        aria-hidden
-        strokeWidth={isDark ? 2.25 : 1.5}
-        className={`size-3.5 ${isDark ? 'text-foreground' : 'text-muted-foreground'}`}
-      />
+      <span id={labelId} className="theme-control__legend">
+        Color mode: {isCabinet ? 'Cabinet (dark)' : 'Plate (light)'}
+      </span>
+      <span className="theme-control__labels" aria-hidden>
+        <span className={isCabinet ? 'theme-control__mode' : 'theme-control__mode theme-control__mode--on'}>
+          Plate
+        </span>
+        <span className="theme-control__track">
+          <span
+            className="theme-control__thumb"
+            data-state={isCabinet ? 'cabinet' : 'plate'}
+          />
+        </span>
+        <span className={isCabinet ? 'theme-control__mode theme-control__mode--on' : 'theme-control__mode'}>
+          Cabinet
+        </span>
+      </span>
     </button>
-  );
+  )
 }
